@@ -1,7 +1,13 @@
+"use client";
+import { authClient } from "@/lib/auth-client";
+import { Avatar, Button } from "@heroui/react";
 import Image from "next/image";
 import Link from "next/link";
 
 const Navbar = () => {
+  const { data: session } = authClient.useSession();
+  const user = session?.user;
+
   return (
     <div className="bg-white shadow-md">
       <nav className="flex items-center justify-between p-4  container mx-auto">
@@ -29,16 +35,38 @@ const Navbar = () => {
             />
           </Link>
         </div>
-        <ul className="flex justify-between gap-4">
+        <ul className="flex justify-between gap-4 items-center">
           <li>
             <Link href="/profile">Profile</Link>
           </li>
-          <li>
-            <Link href="/login">Login</Link>
-          </li>
-          <li>
-            <Link href="/signup">Sign Up</Link>
-          </li>
+          {user ? (
+            <>
+              <li>
+                <Avatar>
+                  <Avatar.Image alt="John Doe" src={user?.image} />
+                  <Avatar.Fallback>{user?.name?.charAt(0)}</Avatar.Fallback>
+                </Avatar>
+              </li>
+
+              <Button
+                variant="primary"
+                onClick={() => {
+                  authClient.signOut();
+                }}
+              >
+                Logout
+              </Button>
+            </>
+          ) : (
+            <>
+              <li>
+                <Link href="/login">Login</Link>
+              </li>
+              <li>
+                <Link href="/signup">Sign Up</Link>
+              </li>
+            </>
+          )}
         </ul>
       </nav>
     </div>

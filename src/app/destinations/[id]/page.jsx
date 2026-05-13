@@ -1,3 +1,4 @@
+import BookingCard from "@/components/BookingCard";
 import { DeleteAlert } from "@/components/DeleteAlert";
 import { EditModal } from "@/components/EditModal";
 
@@ -26,25 +27,30 @@ const DestinationDetailsPage = async ({ params }) => {
         height={600}
         className="rounded-lg mx-auto w-full h-auto object-cover"
       />
-      <div>
-        <div className="flex items-center gap-2">
-          <LuMapPin /> <span>{country}</span>
-        </div>
-        <div className="flex justify-between items-center mt-2">
-          <div>
+      <div className="flex justify-between gap-5 mt-6">
+        <div className=" p-6 overflow-hidden">
+          <div className="flex items-center gap-2">
+            <LuMapPin /> <span>{country}</span>
+          </div>
+          <div className="flex justify-between items-center mt-2">
             <div>
-              <h3 className="font-xl text-bold">{destinationName}</h3>
+              <div>
+                <h3 className="font-xl text-bold">{destinationName}</h3>
+              </div>
+              <div className="flex items-center gap-2">
+                <FaCalendar /> <span>{duration}</span>
+              </div>
             </div>
-            <div className="flex items-center gap-2">
-              <FaCalendar /> <span>{duration}</span>
+            <div>
+              <p className="font-bold text-lg">${price}</p>
             </div>
           </div>
-          <div>
-            <p className="font-bold text-lg">${price}</p>
-          </div>
+          <h1 className="text-xl font-bold mt-5">Overview:</h1>
+          <p className="text-gray-700 mt-4">{description}</p>
         </div>
-        <h1 className="text-xl font-bold mt-5">Overview:</h1>
-        <p className="text-gray-700 mt-4">{description}</p>
+        <div className="">
+          <BookingCard data={data}></BookingCard>
+        </div>
       </div>
     </div>
   );
