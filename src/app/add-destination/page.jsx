@@ -19,13 +19,16 @@ const AddDestinationPage = () => {
     const formData = new FormData(e.target);
     const destinationData = Object.fromEntries(formData.entries());
 
-    const res = await fetch("http://localhost:5000/destinations", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_SERVER_URL}/destinations`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(destinationData),
       },
-      body: JSON.stringify(destinationData),
-    });
+    );
     const data = await res.json();
     redirect("/destinations");
   };

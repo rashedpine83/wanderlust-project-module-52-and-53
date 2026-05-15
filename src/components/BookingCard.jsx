@@ -22,13 +22,20 @@ const BookingCard = ({ data }) => {
       country,
       departureDate: new Date(departureDate),
     };
-    const response = await fetch("http://localhost:5000/bookings", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
+
+    const { data: tokenData } = await authClient.token();
+
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_SERVER_URL}/bookings`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          authorization: `Bearer ${tokenData?.token}`,
+        },
+        body: JSON.stringify(bookingData),
       },
-      body: JSON.stringify(bookingData),
-    });
+    );
     const result = await response.json();
     if (response.ok) {
       alert("Booking successful!");

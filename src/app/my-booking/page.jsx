@@ -1,7 +1,6 @@
 import { BookingDeleteAlert } from "@/components/BookingDeleteAlert";
 import { auth } from "@/lib/auth";
-import { TrashBin } from "@gravity-ui/icons";
-import { Button } from "@heroui/react";
+
 import { headers } from "next/headers";
 import Image from "next/image";
 import React from "react";
@@ -10,9 +9,21 @@ const MyBookingPage = async () => {
   const session = await auth.api.getSession({
     headers: await headers(), // you need to pass the headers object.
   });
+
+  const { token } = await auth.api.getToken({
+    headers: await headers(),
+  });
+
   const user = session?.user;
 
-  const res = await fetch(`http://localhost:5000/bookings/${user?.id}`);
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_SERVER_URL}/bookings/${user?.id}`,
+    {
+      headers: {
+        authorization: `Bearer ${token}`,
+      },
+    },
+  );
   const bookings = await res.json();
 
   return (
