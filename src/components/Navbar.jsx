@@ -28,7 +28,7 @@ const Navbar = () => {
         <div>
           <Link href="/">
             <Image
-              src={"/assets/wanderlast.png"}
+              src={"/assets/Wanderlast.png"}
               alt="Logo"
               height={50}
               width={100}
